@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+	<key>Label</key>
+	<string>com.jevcodex.universal-shadow</string>
+	<key>ProgramArguments</key>
+	<array>
+		<string>/path/to/jev-kalshi-trader/.venv/bin/python</string>
+		<string>/path/to/jev-kalshi-trader/run_universal_shadow.py</string>
+		<string>--loop</string>
+		<string>--interval</string>
+		<string>3</string>
+		<string>--enable-jev</string>
+	</array>
+	<key>WorkingDirectory</key>
+	<string>/path/to/jev-kalshi-trader</string>
+	<key>RunAtLoad</key>
+	<true/>
+	<key>KeepAlive</key>
+	<true/>
+	<key>ThrottleInterval</key>
+	<integer>15</integer>
+	<key>StandardOutPath</key>
+	<string>/path/to/jev-kalshi-trader/data/universal-scout.out.log</string>
+	<key>StandardErrorPath</key>
+	<string>/path/to/jev-kalshi-trader/data/universal-scout.err.log</string>
+	<key>Nice</key>
+	<integer>10</integer>
+</dict>
+</plist>

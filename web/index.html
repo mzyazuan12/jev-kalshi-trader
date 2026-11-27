@@ -1,0 +1,359 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <meta name="color-scheme" content="dark" />
+  <title>JEV//CRYPTO AUTOPILOT</title>
+  <link rel="stylesheet" href="/styles.css" />
+</head>
+<body>
+  <canvas id="field" aria-hidden="true"></canvas>
+  <div class="noise" aria-hidden="true"></div>
+
+  <div id="boot" class="boot">
+    <div class="boot-mark">J//C</div>
+    <div class="boot-copy">
+      <span>CALIBRATING</span><span>SETTLEMENT</span><span>SURFACES</span>
+    </div>
+    <div class="boot-line"><i></i></div>
+  </div>
+
+  <header class="topbar">
+    <a class="brand" href="#overview" aria-label="JEV Crypto home">
+      <span class="brand-glyph">J//C</span>
+      <span><b>JEV / CRYPTO</b><small>AUTONOMOUS KALSHI EXECUTION</small></span>
+    </a>
+    <nav>
+      <a href="#overview">LIVE BOARD</a>
+      <a href="#allmarkets">ALL MARKETS</a>
+      <a href="#laya">LAYA</a>
+      <a href="#autopilot">AUTOPILOT</a>
+      <a href="#models">MODEL LAB</a>
+      <a href="#journal">JOURNAL</a>
+    </nav>
+    <div class="system-pill"><i id="systemDot"></i><span id="systemText">CONNECTING</span></div>
+  </header>
+
+  <main>
+    <section id="overview" class="hero section-grid">
+      <div class="hero-copy">
+        <p class="eyebrow">9 CRYPTO ASSETS / KALSHI / LIVE CAPITAL</p>
+        <h1><span>PRICE THE</span><span class="stroke">NEXT</span><span>FIFTEEN.</span></h1>
+        <p class="hero-deck">A production-only decision terminal combining sequence-checked Kalshi books and millisecond exchange events, the exact CF RTI feed, cross-market state, deterministic fee math, and fresh Jev path decisions.</p>
+        <div class="hero-actions">
+          <button class="btn primary" data-scroll="#autopilot">ARM AUTOPILOT ↗</button>
+          <button class="btn ghost" id="refreshBoard">REFRESH MARKET SURFACE</button>
+        </div>
+      </div>
+
+      <div class="hero-telemetry">
+        <article class="metric giant">
+          <small>KALSHI CASH</small>
+          <strong id="cashValue">—</strong>
+          <span>production account</span>
+        </article>
+        <article class="metric">
+          <small>BOT ALLOCATION</small>
+          <strong id="allocationValue">—</strong>
+          <span id="allocationCaption">hard capital ceiling</span>
+        </article>
+        <article class="metric">
+          <small>OPEN EXPOSURE</small>
+          <strong id="exposureValue">—</strong>
+          <span id="positionCount">0 positions</span>
+        </article>
+        <article class="metric pnl">
+          <small>SESSION NET</small>
+          <strong id="sessionPnl">—</strong>
+          <span>realized + executable mark</span>
+        </article>
+      </div>
+    </section>
+
+    <section class="pnl-band" aria-label="profit and loss">
+      <div class="pnl-chart-head">
+        <div>
+          <p class="eyebrow">EVERY CLOSED TRADE, PLUS THE OPEN MARK</p>
+          <h2>MADE <em>&amp;</em> LOST</h2>
+        </div>
+        <div class="pnl-stats">
+          <div><small>MADE</small><strong id="pnlMade" class="positive">—</strong></div>
+          <div><small>LOST</small><strong id="pnlLost" class="negative">—</strong></div>
+          <div><small>NET</small><strong id="pnlNet">—</strong></div>
+        </div>
+      </div>
+      <label class="chart-window">P&amp;L time window <select id="pnlWindow"><option value="300">5 minutes</option><option value="3600" selected>1 hour</option><option value="86400">24 hours</option><option value="0">All available trades</option></select> · cumulative balance; totals include all available trades</label>
+      <canvas id="pnlChart" width="1200" height="280" aria-label="Cumulative profit and loss"></canvas>
+      <div class="chart-legend"><span>GREEN STEP · THAT TRADE MADE MONEY</span><span>RED STEP · THAT TRADE LOST MONEY</span><span id="pnlTradeCount">NO TRADES YET</span></div>
+    </section>
+
+    <section class="ticker-strip" aria-label="live signal strip">
+      <div id="tickerTape" class="ticker-track">
+        <span>9-ASSET MARKET SURFACE / LOADING</span><b>◆</b><span>CF RTI / CONNECTING</span><b>◆</b><span>JEV / READY</span><b>◆</b><span>PRODUCTION / ARMED STATE UNKNOWN</span><b>◆</b>
+      </div>
+    </section>
+
+    <section class="market-section section-grid">
+      <aside class="section-index"><span>01</span><p>MARKET<br/>SURFACE</p></aside>
+      <div class="market-content">
+        <div class="section-head">
+          <div>
+            <p class="eyebrow">NEAREST ELIGIBLE CONTRACTS</p>
+            <h2>LIVE <em>BOARD</em></h2>
+          </div>
+          <div class="legend"><span><i class="dot asset-set"></i>BTC · ETH · SOL · XRP · DOGE · BNB · HYPE · NEAR · ZEC</span><span><i class="dot edge"></i>MODEL EDGE</span></div>
+        </div>
+        <div id="marketGrid" class="market-grid">
+          <div class="empty-state">START THE BACKEND OR REFRESH THE MARKET SURFACE.</div>
+        </div>
+      </div>
+    </section>
+
+    <section id="allmarkets" class="universal-section section-grid">
+      <aside class="section-index"><span>01B</span><p>ALL MARKET<br/>SCOUT</p></aside>
+      <div class="market-content">
+        <div class="section-head">
+          <div><p class="eyebrow">EXCHANGE-WIDE · FORWARD TESTING</p><h2>MARKET <em>SCOUT</em></h2></div>
+          <div class="api-stats" id="universalState">WAITING FOR SCOUT</div>
+        </div>
+        <p class="muted">Scans open Kalshi markets beyond crypto. Only markets with a fresh, relevant event feed, executable order book, known fees, and a tested edge can advance. This panel is shadow data; it does not place orders.</p>
+        <div class="universal-stats" id="universalStats"><div>Waiting for the first scan.</div></div>
+        <div class="universal-columns">
+          <div class="panel"><div class="panel-head"><span>TOP CONTRACTS TO WATCH</span></div><div id="universalWatch" class="universal-list">Waiting for markets.</div></div>
+          <div class="panel"><div class="panel-head"><span>WHY MARKETS ARE BLOCKED</span></div><div id="universalBlocks" class="universal-list">Waiting for checks.</div></div>
+        </div>
+      </div>
+    </section>
+
+    <section id="laya" class="universal-section section-grid">
+      <aside class="section-index"><span>01C</span><p>LAYA<br/>BOOK</p></aside>
+      <div class="market-content">
+        <div class="section-head">
+          <div><p class="eyebrow">LOCAL LAYA · FULL KALSHI BOOK</p><h2>LAYA <em>BOOK</em></h2></div>
+          <div class="api-stats" id="layaState">WAITING FOR LAYA</div>
+        </div>
+        <p class="muted">Separate from Profit Mode. Each pass reads the next Kalshi pages, decides once with local Laya, and sells an open position from the live bid. This panel reads data/laya_status.json.</p>
+        <div class="universal-stats" id="layaStats"><div>Waiting for the first sweep.</div></div>
+        <div class="universal-columns">
+          <div class="panel"><div class="panel-head"><span>ORDERS AND OPEN POSITIONS</span></div><div id="layaOrders" class="universal-list">Waiting for decisions.</div></div>
+          <div class="panel"><div class="panel-head"><span>WHY MARKETS ARE SKIPPED</span></div><div id="layaBlocks" class="universal-list">Waiting for checks.</div></div>
+        </div>
+      </div>
+    </section>
+
+    <section id="autopilot" class="autopilot section-grid">
+      <aside class="section-index"><span>02</span><p>CAPITAL<br/>ENGINE</p></aside>
+      <div class="autopilot-content">
+        <div class="section-head split">
+          <div>
+            <p class="eyebrow">REAL-MONEY EXECUTION</p>
+            <h2>PROFIT <em>LOCK</em></h2>
+          </div>
+          <div class="engine-state">
+            <small>ENGINE</small>
+            <strong id="engineState">OFFLINE</strong>
+            <span id="engineSub">production-only</span>
+          </div>
+        </div>
+
+        <div class="autopilot-grid">
+          <div class="capital-panel panel">
+            <div class="panel-kicker">CAPITAL BOUNDARY</div>
+            <div class="allocation-switch">
+              <button class="mode-btn active" data-mode="usd">USD LIMIT</button>
+              <button class="mode-btn" data-mode="percent">% OF BOT CAPITAL</button>
+            </div>
+            <div class="allocation-input-row">
+              <span id="allocationPrefix">$</span>
+              <input id="allocationInput" type="number" min="0" step="0.01" value="15" />
+              <span id="allocationSuffix"></span>
+            </div>
+            <div class="allocation-bar"><i id="allocationBar"></i></div>
+            <p class="muted">The bot cannot intentionally deploy more entry premium than this ceiling including estimated entry fees across all bot-managed crypto positions. Percentage mode includes cash plus capital already committed to open bot positions.</p>
+
+            <div class="control-grid">
+              <label>MAX / TRADE <input id="maxTradeFraction" type="number" min="1" max="100" step="1" value="40"><span>% allocation</span></label>
+              <label>MIN ROBUST EDGE <input id="minEdge" type="number" min="0" max="100" step="0.5" value="2.0"><span>settlement pp</span></label>
+              <label>TAKE PROFIT <input id="takeProfit" type="number" min="0" max="100" step="1" value="14"><span>% net entry cost</span></label>
+              <label>STOP LOSS <input id="stopLoss" type="number" min="0" max="100" step="1" value="22"><span>% net entry cost</span></label>
+              <label>TRAIL START <input id="trailStart" type="number" min="0" max="100" step="1" value="9"><span>% profit</span></label>
+              <label>TRAIL GIVEBACK <input id="trailGiveback" type="number" min="0" max="100" step="1" value="4"><span>% entry cost</span></label>
+              <label>SWING MIN P <input id="swingMinProbability" type="number" min="50" max="99" step="1" value="58"><span>Jev path probability % · other modes only</span></label>
+              <label>SWING VALUE FLOOR <input id="swingMinEdge" type="number" min="0" max="100" step="0.5" value="1.2"><span>adaptive EV floor · cents/contract</span></label>
+              <label>SWING MAX HOLD <input id="swingMaxHold" type="number" min="10" max="600" step="10" value="240"><span>seconds; Fast Swing caps at 60</span></label>
+              <label>SWING TARGET <input id="swingTargetMove" type="number" min="1" max="40" step="1" value="12"><span>contract-price points</span></label>
+              <label>SWING STOP <input id="swingStopMove" type="number" min="1" max="40" step="1" value="5"><span>contract-price points</span></label>
+            </div>
+            <p class="muted price-only-controls" hidden>Buys any YES or NO ask above 90¢. There is no peak, dip, spread, or chart filter. It sells when the bid reaches 98¢. It also cashes out when half the stake is gone, or the bid is under 5¢.</p>
+            <label class="price-only-controls" hidden>CONTRACTS <input id="priceContracts" type="text" value="max" autocomplete="off" spellcheck="false"><span>whole number, or max · max buys as many as fit in half the allotment</span></label>
+            <div class="control-grid jev-api-controls">
+              <label>JEV / HOUR <input id="jevCallsHour" type="number" min="0" step="1" value="0"><span>calls, 0 = unlimited</span></label>
+              <label>JEV / DAY <input id="jevCallsDay" type="number" min="0" step="1" value="0"><span>calls, 0 = unlimited</span></label>
+              <label>JEV API BUDGET / 24H <input id="jevCostDay" type="number" min="0" step="0.05" value="0.25"><span>USD / rolling 24h · 0 = unlimited</span></label>
+              <label>PAID CALL SPACING <input id="jevCallSpacing" type="number" min="0" step="1" value="10"><span>seconds · ignored in Fast Swing</span></label>
+              <label>SAME MARKET SPACING <input id="jevMarketSpacing" type="number" min="0" step="1" value="30"><span>seconds · ignored in Fast Swing</span></label>
+            </div>
+            <section class="jev-budget-card" aria-label="Jev API budget usage">
+              <div class="jev-budget-heading"><strong>JEV API BUDGET</strong><span id="jevBudgetState">Loading</span></div>
+              <div class="jev-budget-metrics"><div><small>SPENT / RESERVED</small><strong id="jevSpent">—</strong></div><div><small>REMAINING</small><strong id="jevRemaining">—</strong></div><div><small>SAVED LIMIT / 24H</small><strong id="jevSavedLimit">—</strong></div></div>
+              <progress id="jevBudgetProgress" max="100" value="0" aria-label="Jev API budget used"></progress>
+              <p id="jevBudgetPercent">Loading usage</p>
+              <button class="btn ghost" id="saveJevBudget" type="button">SAVE API LIMITS</button>
+              <p id="jevBudgetFeedback" role="status">Edit the API limits above, then save. Trading settings stay unchanged.</p>
+            </section>
+            <p class="muted" id="jevUsageLine">Loading model costs and limits.</p>
+            <p class="muted" id="jevCostImpact">Trading P&amp;L excludes model API charges. Missing bills retain a conservative reservation.</p>
+
+            <div class="toggles">
+              <label><input id="enableBtc" type="checkbox" checked><span></span>BTC</label>
+              <label><input id="enableEth" type="checkbox" checked><span></span>ETH</label>
+              <label><input id="enableSol" type="checkbox" checked><span></span>SOL</label>
+              <label><input id="enableXrp" type="checkbox" checked><span></span>XRP</label>
+              <label><input id="enableDoge" type="checkbox" checked><span></span>DOGE</label>
+              <label><input id="enableBnb" type="checkbox" checked><span></span>BNB</label>
+              <label><input id="enableHype" type="checkbox" checked><span></span>HYPE</label>
+              <label><input id="enableNear" type="checkbox" checked><span></span>NEAR</label>
+              <label><input id="enableZec" type="checkbox" checked><span></span>ZEC</label>
+              <label><input id="enableThreshold" type="checkbox" checked><span></span>TRACK HOURLY STRIKES / RANGES</label>
+              <label><input id="enableSwing" type="checkbox" checked><span></span>BUY LOW / SELL HIGH</label>
+              <label><input id="enableLocalValue" type="checkbox"><span></span>LOCAL VALUE · NO API CALL</label>
+            </div>
+
+            <label>PROFIT MODE <select id="profitMode"><option value="laya_book">LAYA BOOK</option><option value="price_only">PRICE ONLY · NO JEV</option><option value="jev_direct">JEV SUPPORTED · LOCAL SCOUT</option><option value="standard">STANDARD</option><option value="max_net">MAXIMUM EXPECTED NET</option><option value="fast_swing">FAST SWING · EXPERIMENTAL</option><option value="adaptive">ADAPTIVE · SWING FIRST</option></select></label>
+            <p id="layaModeInfo" hidden>LAYA BOOK is the mode. Choose it, then Apply Live Limits. Orders come from the LAYA BOOK panel, not from Price Only, Jev Supported, Fast Swing, or Adaptive. The Laya process has to be running in its own terminal.</p>
+            <p id="priceModeInfo" hidden>Price Only tracks 15-minute contracts and hourly strikes and ranges. It buys a YES or NO contract when that side's ask is above 90¢. It does not check peaks, dips, chart windows, spread, or depth. Different markets are bought together, and each order is logged on its own line. It sells a position when the bid reaches 98¢, not as soon as the trade shows a profit. A loss that leaves half or less of the stake is cashed out, and a bid below 5¢ is sold immediately. A smaller dip under the entry price is held. It makes no Jev calls. Kalshi trading fees still apply. Up to one position per market, within the dollar allocation. The contract field sets how many to buy; max buys as many as fit in half the allotment. New entries stop after the pot-kill percent in the capital kill panel.</p>
+            <p id="directModeInfo" hidden>Jev Supported screens live books and recent contract-price recovery, then shortlists up to two markets for Jev under your saved API budget and call spacing. Jev receives exact settlement rules, live CF reference data, exchange context, quantitative uncertainty, recent quotes, and target/stop/timeout costs. A fresh explicit BUY and positive estimated net value are required; missing or invalid answers block entry. One position at a time, 20% of allocation per trade, up to 10 contracts. Target, stop, trailing exit and a 60-second maximum hold remain active. Shadow outcomes inform calibration when available; profitability has not been established. No live news feed is connected.</p>
+            <p id="jevScoutStatus" class="muted" hidden></p>
+            <p class="muted advanced-mode-info">Unvalidated model ranking: these dollar estimates are not measured expected returns. Fast Swing asks Jev once on startup, then only after a new tradable market or material live book or CF price move. It skips untradeable quotes before a paid call and follows an explicit Jev BUY only when the estimated path clears fees and slippage. Fast Swing ignores call spacing and the separate SWING MIN P field. The saved Jev spending cap still applies. Adaptive uses paced calls; Maximum Expected Net uses a 30-second cache. Estimates are not guaranteed returns.</p>
+            <p class="muted advanced-mode-info">Adaptive checks optional local settlement value first and spends on Jev only for screened opportunities. Local value uses the weakest ensemble estimate, a three-point uncertainty deduction, entry/exit fees, slippage, at least six cents of net edge per contract and five cents estimated net per order. This strategy has not demonstrated out-of-sample profitability; it is not a short-horizon price forecast. It uses the Kalshi midpoint as a forecast prior, estimated batch fees, fresh CF RTI, and a sequence-checked live book. Fast Swing remains available when you intentionally want short paths only. SCAN NOW previews without entry orders.</p>
+            <button class="btn wide" id="applySettings">APPLY LIVE LIMITS</button>
+            <button class="btn ghost wide" id="unlimitedJev" type="button">SET $0.25 JEV BUDGET</button>
+          </div>
+
+          <div class="survival-panel panel danger-panel">
+            <div class="panel-kicker">CAPITAL KILL</div>
+            <h3>THE BOT <span>DIES</span> AT 90% OF ALLOTTED CAPITAL.</h3>
+            <div class="survival-grid">
+              <div><small>CAPITAL LOSS KILL</small><strong id="capitalLossKillText">90%</strong></div>
+            </div>
+            <label class="pot-kill-control" id="potKillControl" hidden>KILL AFTER LOSING
+              <input id="potKillPct" type="number" min="1" max="100" step="1" value="10">
+              <span>% of allotted capital. Set this, then press APPLY LIVE LIMITS. Default is 10%. Price Only will not sell a contract below its entry price.</span>
+            </label>
+            <p>Session loss, drawdown, loss streaks, and the survival window do not stop entries. The bot stops only after the session loses 90% of allotted capital. Reset starts a fresh loss baseline and turns entries back on.</p>
+            <div class="kill-status" id="killStatus"><i></i><span>NOT KILLED</span></div>
+            <div class="engine-actions">
+              <button class="btn primary" id="startBot">START LIVE CRYPTO</button>
+              <button class="btn ghost" id="pauseBot">PAUSE ENTRIES</button>
+              <button class="btn warning" id="scanNow">SCAN NOW</button>
+              <button class="btn kill" id="killBot">KILL BOT</button>
+              <button class="btn ghost" id="resetKill">RESET KILL</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="queue-wrap panel">
+          <div class="panel-head"><div><span>DECISION STACK</span><small>BUY is a qualifying signal. WAIT means the market was screened and no order was submitted; submitted orders appear in the journal.</small></div><b id="candidateCount">0</b></div>
+          <div class="table-scroller">
+            <table>
+              <thead><tr><th>ASSET</th><th>CONTRACT</th><th>MODE</th><th>SIDE</th><th>SIGNAL</th><th>ASK</th><th>EDGE/EV</th><th>TIME</th></tr></thead>
+              <tbody id="candidateRows"><tr><td colspan="8" class="empty-cell">WAITING FOR DECISIONS.</td></tr></tbody>
+            </table>
+          </div>
+        </div>
+
+        <div class="positions-wrap panel">
+          <div class="panel-head"><div><span>ACTIVE POSITIONS</span><small>Marked at executable bid after estimated exit fee.</small></div><b id="openPositionCount">0</b></div>
+          <div id="positionCards" class="position-cards"><div class="empty-state compact">NO BOT-MANAGED POSITIONS.</div></div>
+        </div>
+      </div>
+    </section>
+
+    <section id="models" class="models section-grid">
+      <aside class="section-index"><span>03</span><p>DECISION<br/>COCKPIT</p></aside>
+      <div class="models-content">
+        <div class="section-head">
+          <div><p class="eyebrow">MODEL SNAPSHOT + LIVE QUOTES</p><h2>MODEL <em>LAB</em></h2></div>
+          <p id="pipelineStats" class="muted">Waiting for pipeline timing</p><select id="analysisSelect"><option value="">Select tracked market</option></select>
+        </div>
+        <div class="model-grid">
+          <div class="chart-panel panel">
+            <div class="chart-head"><div><span id="chartAsset">—</span><small id="chartTicker">No market selected</small></div><strong id="chartPrice">—</strong></div>
+            <label class="chart-window">Live price window <select id="chartWindow"><option value="60">1 minute</option><option value="300" selected>5 minutes</option><option value="900">15 minutes</option><option value="1800">30 minutes</option></select><span id="chartLiveStatus">Waiting for live feed</span></label>
+            <p id="liveBook" class="chart-window">Waiting for live book</p>
+            <canvas id="priceChart" width="1000" height="460"></canvas>
+            <div class="chart-legend"><span>ACTUAL / RTI OR PROXY</span><span>THRESHOLD</span><span>HOVER FOR TIME / PRICE · GAPS SHOW MISSING TICKS</span></div>
+          </div>
+          <div class="decision-panel panel">
+            <div class="decision-orbit">
+              <svg viewBox="0 0 120 120"><circle class="track" cx="60" cy="60" r="48"></circle><circle id="probArc" class="arc" cx="60" cy="60" r="48"></circle></svg>
+              <div><strong id="modelProbability">—</strong><small>MODEL P(YES)</small></div>
+            </div>
+            <div class="decision-stats">
+              <div><small>QUANT ENSEMBLE</small><strong id="quantProbability">—</strong></div>
+              <div><small>JEV NOUL</small><strong id="jevProbability">—</strong></div>
+              <div><small>JEV WEIGHT</small><strong id="jevWeight">—</strong></div>
+              <div><small>KALSHI MID P(YES)</small><strong id="marketProbability">—</strong></div>
+              <div><small>MARKET PRIOR WEIGHT</small><strong id="marketWeight">—</strong></div>
+              <div><small>REGIME</small><strong id="regimeValue">—</strong></div>
+              <div><small>SETUP QUALITY</small><strong id="setupValue">—</strong></div>
+              <div><small>DATA RELIABILITY</small><strong id="reliabilityValue">—</strong></div>
+              <div><small>JEV SWING YES</small><strong id="swingYesValue">—</strong></div>
+              <div><small>JEV SWING NO</small><strong id="swingNoValue">—</strong></div>
+            </div>
+            <div class="source-box"><small>ENTRY STATUS</small><strong id="eligibilityValue">—</strong><span id="eligibilityNote">—</span></div>
+            <div class="source-box"><small>REFERENCE SOURCE</small><strong id="sourceValue">—</strong><span id="sourceNote">—</span></div>
+          </div>
+        </div>
+        <div class="forecast-strip">
+          <div><small>P05 SETTLEMENT</small><strong id="forecastP05">—</strong></div>
+          <div><small>P50 SETTLEMENT</small><strong id="forecastP50">—</strong></div>
+          <div><small>P95 SETTLEMENT</small><strong id="forecastP95">—</strong></div>
+          <div><small>TARGET</small><strong id="forecastTarget">—</strong></div>
+          <div><small>SECONDS LEFT</small><strong id="forecastSeconds">—</strong></div>
+          <div><small>BEST SIDE</small><strong id="forecastSide">—</strong></div>
+        </div>
+      </div>
+    </section>
+
+    <section id="journal" class="journal section-grid">
+      <aside class="section-index"><span>04</span><p>EXECUTION<br/>HISTORY</p></aside>
+      <div class="journal-content">
+        <div class="section-head"><div><p class="eyebrow">PERSISTENT SQLITE LEDGER</p><h2>EXECUTION <em>JOURNAL</em></h2></div><div class="api-stats" id="apiStats">REQUESTS — / 429 —</div></div>
+        <div id="journalRows" class="journal-rows"><div class="empty-state">NO EVENTS YET.</div></div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div>JEV//CRYPTO © 2026</div>
+    <div>PRODUCTION KALSHI / 9 EXACT-RTI CRYPTO ASSETS</div>
+    <div>NO GUARANTEED RETURNS</div>
+  </footer>
+
+  <dialog id="resetDialog" class="modal">
+    <form method="dialog">
+      <button class="modal-close" value="cancel">×</button>
+      <p class="eyebrow">CLEAR KILL SWITCH</p>
+      <h3>RESET CRYPTO KILL</h3>
+      <p>This clears the kill, starts the loss count over from now, and resumes entries while the engine is running.</p>
+      <button id="confirmReset" type="button" class="btn primary wide">RESET CRYPTO KILL</button>
+    </form>
+  </dialog>
+
+  <dialog id="startDialog" class="modal">
+    <form method="dialog">
+      <button class="modal-close" value="cancel">×</button>
+      <p class="eyebrow">REAL MONEY CONFIRMATION</p>
+      <h3>START LIVE CRYPTO</h3>
+      <p>This enables autonomous production orders using the capital boundary shown on screen. Open positions continue being managed even if the browser refreshes.</p>
+      <label>TYPE THE PHRASE<input id="startPhrase" autocomplete="off" placeholder="START LIVE CRYPTO" /></label>
+      <button id="confirmStart" type="button" class="btn primary wide">ARM &amp; START</button>
+    </form>
+  </dialog>
+
+  <div id="toast" class="toast"></div>
+  <script src="/app.js"></script>
+</body>
+</html>
